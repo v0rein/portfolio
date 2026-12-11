@@ -130,7 +130,7 @@ button:focus-visible {
   letter-spacing: -0.04em;
   font-weight: 800;
   text-wrap: balance;
-  max-width: 20ch;
+  max-width: 24ch;
 }
 .hero h1 .role {
   display: block;
