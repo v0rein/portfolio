@@ -1,62 +1,54 @@
 ---
 import "../styles/global.css";
 
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+
 const projects = [
   {
     num: "01",
     name: "harga-pangan",
     promise:
-      "Daily PIHPS food-price archive and spread dashboard — a cron-driven pipeline that publishes public data, on a free tier.",
+      "Compare retail and producer food prices across Indonesia. A daily PIHPS archive feeds a public dashboard, with downloadable data.",
     stack: "Python · DuckDB · GitHub Actions · Pages",
-    year: "2026",
-    role: "Solo",
     live: "https://v0rein.github.io/harga-pangan",
     repo: "https://github.com/v0rein/harga-pangan",
-    shot: "/portfolio/shots/harga-pangan.svg",
+    shot: "harga-pangan-live.webp",
   },
   {
     num: "02",
     name: "bank-recon",
     promise:
-      "Bank-vs-ledger reconciliation pipeline: parses Indonesian bank statements, hashes runs idempotently, proves every match.",
+      "Find differences between bank statements and ledger records. Parses Indonesian bank statements and produces repeatable reconciliation results.",
     stack: "Python · DuckDB · pytest",
-    year: "2026",
-    role: "Solo",
     repo: "https://github.com/v0rein/bank-recon",
-    shot: "/portfolio/shots/bank-recon.svg",
+    shot: "bank-recon.svg",
   },
   {
     num: "03",
     name: "odcs-check",
     promise:
-      "Data-contract CLI over the ODCS subset — never more permissive than datacontract-cli. Published to PyPI.",
+      "Catch data that fails its contract before it reaches a pipeline. A CLI for a subset of the ODCS data-contract standard, published to PyPI.",
     stack: "Python · DuckDB · PyPI v0.1.0",
-    year: "2026",
-    role: "Solo",
     repo: "https://github.com/v0rein/odcs-check",
-    shot: "/portfolio/shots/odcs-check.svg",
+    shot: "odcs-check.svg",
   },
   {
     num: "04",
     name: "secure-batch-pipeline",
     promise:
-      "DevSecOps batch pipeline with gated CI: gitleaks, semgrep, trivy, checkov — images signed with cosign before they ship.",
+      "Check for secrets, code vulnerabilities, and unsafe infrastructure before shipping. CI gates the batch pipeline and signs container images with cosign.",
     stack: "GitHub Actions · cosign · GHCR",
-    year: "2026",
-    role: "Solo",
     repo: "https://github.com/v0rein/secure-batch-pipeline",
-    shot: "/portfolio/shots/secure-batch.svg",
+    shot: "secure-batch.svg",
   },
   {
     num: "05",
     name: "fintech-incident-lab",
     promise:
-      "One fintech incident, reproduced in kind: Kyverno, Falco, NetworkPolicy, SLOs — closed with a postmortem mapped to ISO 27001.",
+      "Reproduce a fintech security incident in a local Kubernetes cluster. Test detection and containment, then document the response against ISO 27001 controls.",
     stack: "Kubernetes · kind · Terraform",
-    year: "2026",
-    role: "Solo",
     repo: "https://github.com/v0rein/fintech-incident-lab",
-    shot: "/portfolio/shots/incident-lab.svg",
+    shot: "incident-lab.svg",
   },
 ];
 ---
@@ -66,6 +58,8 @@ const projects = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0b09" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>Dionisius Marcell — Data Engineer &amp; DevSecOps</title>
     <meta
       name="description"
@@ -73,16 +67,17 @@ const projects = [
     />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-head wrap">
-      <a class="brand" href="/">DIONISIUS MARCELL</a>
-      <nav class="mono">
+      <a class="brand" href={base}>DIONISIUS MARCELL</a>
+      <nav class="mono" aria-label="Main navigation">
         <a href="#work">work</a>
         <a href="#about">about</a>
         <a href="#contact">contact</a>
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero wrap">
         <h1>
           Dionisius Marcell —
@@ -95,7 +90,6 @@ const projects = [
         <p class="avail mono">
           <span class="dot" aria-hidden="true"></span>
           <span>open to internships</span>
-          <span aria-hidden="true">·</span>
           <a class="text-link email" href="mailto:dionisius.marcell.pi@gmail.com">dionisius.marcell.pi@gmail.com</a>
         </p>
       </section>
@@ -103,24 +97,31 @@ const projects = [
       <section class="work wrap" id="work">
         <div class="section-head">
           <h2>Selected work</h2>
-          <span class="mono">05 projects · 2026</span>
+          <span class="mono">05 solo projects · 2026</span>
         </div>
 
         {projects.map((p) => (
-          <article class="row" data-shot={p.shot}>
+          <article class="row">
             <span class="num mono" aria-hidden="true">{p.num}</span>
             <div>
               <h3><a href={p.repo} target="_blank" rel="noopener">{p.name}</a></h3>
               <p class="promise-line">{p.promise}</p>
               <p class="meta mono">
                 <span>{p.stack}</span>
-                <span>{p.year}</span>
-                <span>{p.role}</span>
               </p>
               <p class="links mono">
-                {p.live && <a href={p.live} target="_blank" rel="noopener">live ↗</a>}
-                <a href={p.repo} target="_blank" rel="noopener">repo ↗</a>
+                {p.live && <a href={p.live} target="_blank" rel="noopener" aria-label={`View dashboard for ${p.name}`}>View dashboard <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" /></svg></a>}
+                <a href={p.repo} target="_blank" rel="noopener" aria-label={`Repo for ${p.name}`}>repo <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" /></svg></a>
               </p>
+              {p.live ? (
+                <figure class="project-capture">
+                  <img src={`${base}shots/${p.shot}`} alt="Actual harga-pangan dashboard showing Indonesian retail and producer rice prices, with a historical price chart" width="1280" height="1280" loading="lazy" decoding="async" />
+                  <figcaption>Dashboard capture · <time datetime="2026-12-13">13 Dec 2026</time> · data as of 11 Dec 2026</figcaption>
+                </figure>
+              ) : <details class="preview">
+                <summary aria-label={`Preview · illustrative mockup for ${p.name}`}>Preview <span class="preview-note">· illustrative mockup</span></summary>
+                <img src={`${base}shots/${p.shot}`} alt={`Illustrative ${p.name} mockup, not a live screenshot`} width="760" height="500" loading="lazy" decoding="async" />
+              </details>}
             </div>
           </article>
         ))}
@@ -158,43 +159,5 @@ const projects = [
       <span>© 2026</span>
     </footer>
 
-    <div class="shot" id="floating-shot" aria-hidden="true"></div>
-
-    <script>
-      const rows = document.querySelectorAll(".row");
-      const shot = document.getElementById("floating-shot");
-      const ok = matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)");
-
-      if (ok.matches) {
-        let x = 0, y = 0, cx = 0, cy = 0, raf = null;
-
-        const step = () => {
-          cx += (x - cx) * 0.18;
-          cy += (y - cy) * 0.18;
-          shot.style.transform = `translate(${cx + 24}px, ${cy + 24}px)`;
-          if (Math.abs(x - cx) > 0.5 || Math.abs(y - cy) > 0.5) raf = requestAnimationFrame(step);
-          else raf = null;
-        };
-
-        rows.forEach((r) => {
-          const img = new Image();
-          img.src = r.dataset.shot;
-          img.alt = "";
-          shot.appendChild(img);
-
-          r.addEventListener("mouseenter", () => {
-            shot.classList.add("show");
-            shot.style.transform = `translate(${x + 24}px, ${y + 24}px)`;
-          });
-          r.addEventListener("mouseleave", () => shot.classList.remove("show"));
-        });
-
-        document.addEventListener("mousemove", (e) => {
-          x = e.clientX;
-          y = e.clientY;
-          if (!raf) raf = requestAnimationFrame(step);
-        });
-      }
-    </script>
   </body>
 </html>

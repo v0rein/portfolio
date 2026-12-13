@@ -1,7 +1,7 @@
 # Product Context
 
 ## What this is
-Personal portfolio website for Dimas (v0rein) — showcase, not a task tool. Static site, GitHub Pages, 100% client-side. Visitor success = the artifact leads: the work reads as chosen, credible, and technically deep within seconds of landing.
+Personal portfolio website for Dionisius Marcell (v0rein) — showcase, not a task tool. Static site, GitHub Pages, 100% client-side. Visitor success = the artifact leads: the work reads as chosen, credible, and technically deep within seconds of landing.
 
 ## Audience
 - **Primary:** hiring managers / technical leads in fintech & data roles (Indonesia — Surabaya/Jakarta/remote), scanning for proof of shipping, depth, and taste. They scan; they do not read essays.
